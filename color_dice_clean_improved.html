@@ -1,0 +1,47 @@
+
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Dice</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#181818;color:#fff;font-family:Poppins,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:url("b&w(2).png") center/cover fixed}
+h1{margin:10px 0 20px;font-family:Poppins,sans-serif;letter-spacing:3px}
+#dice{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}
+.die{width:170px;height:170px;border-radius:34px;background:#fff;padding:18px;box-sizing:border-box;
+box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 18px rgba(255,255,255,.18);
+display:flex;align-items:center;justify-content:center}
+.inner{width:100%;height:100%;border-radius:24px;background:#e74c3c;display:flex;align-items:center;justify-content:center;
+transition:background .4s}
+.dot{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
+.roll{animation:r 1.2s ease-in-out}
+@keyframes r{
+0%{transform:scale(1);filter:brightness(1)}
+15%{transform:translateY(-6px) rotate(-4deg) scale(.98);filter:brightness(2.5)}
+30%{transform:translateY(3px) rotate(5deg) scale(1.02);filter:brightness(4)}
+45%{transform:translateY(-4px) rotate(-5deg) scale(.99);filter:brightness(5)}
+60%{transform:translateY(2px) rotate(4deg);filter:brightness(4)}
+80%{transform:translateY(-1px) rotate(-2deg);filter:brightness(2)}
+100%{transform:scale(1);filter:brightness(1)}
+}
+@keyframes press{
+0%{transform:scale(1)}
+50%{transform:scale(.92)}
+100%{transform:scale(1)}
+}
+button{margin:35px;padding:22px 70px;border:none;border-radius:999px;background:#f4c542;font-weight:bold;font-size:28px;box-shadow:0 10px 0 #c79d22,0 18px 35px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-2px)}button:active{animation:press .18s;transform:translateY(8px);box-shadow:0 2px 0 #c79d22}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.legend div{width:24px;height:24px;border-radius:50%}
+</style></head><body><div style="background:rgba(20,20,20,.35);backdrop-filter:blur(10px);padding:24px 32px;max-width:900px;width:90%;border-radius:24px;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center">
+<h1>COLOR DICE</h1>
+<div id="dice"></div>
+<button onclick="roll()">ROLL</button>
+<div class="legend"></div>
+<audio id="a" src="roll-sound(1).mp3"></audio>
+<script>
+const cols=["#e74c3c","#d35400","#fff200","#2ecc71","#3498db","#9b59b6"];
+const d=document.getElementById("dice"),l=document.querySelector(".legend");
+cols.forEach(c=>{let x=document.createElement("div");x.style.background=c;l.appendChild(x);});
+for(let i=0;i<4;i++){let o=document.createElement("div");o.className="die";o.innerHTML='<div class="inner"><div class="dot"></div></div>';d.appendChild(o);}
+function roll(){let s=document.getElementById("a");s.currentTime=0;s.play().catch(()=>{});
+document.querySelectorAll(".die").forEach((e,i)=>{e.classList.remove("roll");void e.offsetWidth;e.classList.add("roll");
+setTimeout(()=>e.querySelector(".inner").style.background=cols[Math.floor(Math.random()*cols.length)],950+i*40);});}
+</script><a class="tiktok" href="https://www.tiktok.com/@leo_heli?is_from_webapp=1&sender_device=pc" target="_blank" style="display:inline-block;margin-top:-5px;padding:16px 50px;background:#ff0050;color:#fff;text-decoration:none;border-radius:999px;font-family:Poppins,sans-serif;font-weight:700">TikTok</a></div></body></html>
